@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora Científica</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="calc" aria-label="Calculadora">
+      <header class="calc__top">
+        <h1>Calculadora científica</h1>
+        <div class="toggle" role="group" aria-label="Modo de ángulo">
+          <button type="button" class="toggle__btn is-active" data-angle="deg">DEG</button>
+          <button type="button" class="toggle__btn" data-angle="rad">RAD</button>
+        </div>
+      </header>
+
+      <div class="display">
+        <input id="expr" class="display__expr" type="text" autocomplete="off" spellcheck="false"
+               placeholder="Escribe o pulsa las teclas" aria-label="Expresión" />
+        <output id="result" class="display__result" aria-live="polite">0</output>
+      </div>
+
+      <div class="keys">
+        <button data-insert="sin(" class="k k--fn">sin</button>
+        <button data-insert="cos(" class="k k--fn">cos</button>
+        <button data-insert="tan(" class="k k--fn">tan</button>
+        <button data-insert="ln(" class="k k--fn">ln</button>
+        <button data-insert="log(" class="k k--fn">log</button>
+
+        <button data-insert="asin(" class="k k--fn">sin⁻¹</button>
+        <button data-insert="acos(" class="k k--fn">cos⁻¹</button>
+        <button data-insert="atan(" class="k k--fn">tan⁻¹</button>
+        <button data-insert="exp(" class="k k--fn">eˣ</button>
+        <button data-insert="!" class="k k--fn">x!</button>
+
+        <button data-insert="sqrt(" class="k k--fn">√</button>
+        <button data-insert="^2" class="k k--fn">x²</button>
+        <button data-insert="^" class="k k--fn">xʸ</button>
+        <button data-insert="pi" class="k k--fn">π</button>
+        <button data-insert="e" class="k k--fn">e</button>
+
+        <button data-insert="(" class="k k--op">(</button>
+        <button data-insert=")" class="k k--op">)</button>
+        <button data-insert="%" class="k k--op">mod</button>
+        <button data-action="back" class="k k--warn" aria-label="Borrar">⌫</button>
+        <button data-action="clear" class="k k--warn">AC</button>
+
+        <button data-insert="7" class="k">7</button>
+        <button data-insert="8" class="k">8</button>
+        <button data-insert="9" class="k">9</button>
+        <button data-insert="/" class="k k--op">÷</button>
+        <button data-insert="ans" class="k k--op">Ans</button>
+
+        <button data-insert="4" class="k">4</button>
+        <button data-insert="5" class="k">5</button>
+        <button data-insert="6" class="k">6</button>
+        <button data-insert="*" class="k k--op">×</button>
+        <button data-insert="abs(" class="k k--op">|x|</button>
+
+        <button data-insert="1" class="k">1</button>
+        <button data-insert="2" class="k">2</button>
+        <button data-insert="3" class="k">3</button>
+        <button data-insert="-" class="k k--op">−</button>
+        <button data-action="equals" class="k k--eq" aria-label="Calcular">=</button>
+
+        <button data-insert="0" class="k k--wide">0</button>
+        <button data-insert="." class="k">.</button>
+        <button data-insert="+" class="k k--op">+</button>
+      </div>
+    </section>
+
+    <aside class="history" aria-label="Historial">
+      <div class="history__head">
+        <h2>Historial</h2>
+        <button type="button" id="clear-history" class="link">Limpiar</button>
+      </div>
+      <ol id="history-list" class="history__list"></ol>
+      <p id="history-empty" class="history__empty">Tus cálculos aparecerán aquí.</p>
+      <a class="docs-link" href="/docs" target="_blank" rel="noopener">Ver documentación de la API →</a>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
